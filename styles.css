@@ -1,0 +1,444 @@
+/* DESING.md — WIRED-inspired tokens; system + Google Font substitutes */
+:root {
+  --wired-black: #000000;
+  --page-ink: #1a1a1a;
+  --paper: #ffffff;
+  --caption-gray: #757575;
+  --hairline: #e2e8f0;
+  --link-blue: #057dbc;
+  --footer-ink: #1a1a1a;
+  --font-display: "Playfair Display", "Times New Roman", Times, serif;
+  --font-body: "Source Serif 4", "Noto Serif KR", Georgia, serif;
+  --font-ui: "DM Sans", "Malgun Gothic", sans-serif;
+  --font-mono: "IBM Plex Mono", "Malgun Gothic", monospace;
+  --space-section: clamp(2rem, 5vw, 3rem);
+  --max-width: 42rem;
+  --container: min(92vw, var(--max-width));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--page-ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0.009em;
+}
+
+/* No decorative shadows — flat by religion (DESING) */
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skip-link:focus {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  width: auto;
+  height: auto;
+  padding: 12px 16px;
+  background: var(--wired-black);
+  color: var(--paper);
+  z-index: 1000;
+  text-decoration: none;
+  border: 2px solid var(--wired-black);
+  font-family: var(--font-ui);
+  font-weight: 700;
+}
+
+/* Utility strip */
+.utility {
+  background: var(--wired-black);
+  color: var(--paper);
+  border-bottom: 1px solid var(--wired-black);
+}
+
+.utility-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 10px clamp(16px, 4vw, 64px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.utility-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.utility-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+}
+
+.utility-nav a {
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 8px 0;
+  transition: color 120ms linear;
+}
+
+.utility-nav a:hover,
+.utility-nav a:focus-visible {
+  color: var(--link-blue);
+}
+
+.utility-divider {
+  display: inline-block;
+  width: 1px;
+  height: 14px;
+  background: var(--caption-gray);
+}
+
+/* Site header hero */
+.site-header {
+  padding: clamp(2rem, 6vw, 4rem) 0 var(--space-section);
+  border-bottom: 1px solid var(--wired-black);
+}
+
+.container {
+  width: var(--container);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+.main.container {
+  padding-top: var(--space-section);
+  padding-bottom: clamp(3rem, 8vw, 5rem);
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.92px;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+  color: var(--page-ink);
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 8vw, 4rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+  color: var(--page-ink);
+}
+
+.deck {
+  margin: 16px 0 0;
+  font-family: var(--font-body);
+  font-size: 1.1875rem;
+  line-height: 1.47;
+  letter-spacing: 0.108px;
+  max-width: 38rem;
+}
+
+/* TOC */
+.article-toc {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+}
+
+.article-toc[hidden],
+.load-error[hidden] {
+  display: none !important;
+}
+
+.article-toc .mono-label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.toc-list a {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: var(--page-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 120ms linear;
+}
+
+.toc-list a:hover,
+.toc-list a:focus-visible {
+  color: var(--link-blue);
+}
+
+.toc-list .toc-sub a {
+  font-size: 13px;
+  padding-left: 12px;
+  border-left: 2px solid var(--wired-black);
+}
+
+/* Article blocks */
+.article h2.first-section-title {
+  margin-top: 0;
+}
+
+.article h2 {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: var(--space-section) 0 12px;
+  scroll-margin-top: 1rem;
+}
+
+.article .section-kicker {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.92px;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--page-ink);
+  line-height: 1.23;
+}
+
+.article .section-title {
+  font-family: var(--font-ui);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.28px;
+  color: var(--page-ink);
+}
+
+.article h3 {
+  font-family: var(--font-ui);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  margin: calc(var(--space-section) * 0.75) 0 8px;
+  scroll-margin-top: 1rem;
+}
+
+.article p {
+  margin: 0 0 12px;
+  max-width: 38rem;
+}
+
+.article hr {
+  border: none;
+  border-top: 1px solid var(--hairline);
+  margin: clamp(1.25rem, 3vw, 2rem) 0;
+}
+
+.article strong {
+  font-weight: 700;
+  font-family: var(--font-body);
+}
+
+/* Load error */
+.load-error {
+  padding: 16px;
+  border: 2px solid var(--wired-black);
+  margin-bottom: 24px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.load-error code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  word-break: break-all;
+}
+
+/* Footer inversion */
+.site-footer {
+  background: var(--footer-ink);
+  color: var(--paper);
+  padding: clamp(2rem, 5vw, 3rem) 0;
+  margin-top: 0;
+}
+
+.footer-kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+.footer-text,
+.footer-links {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0 0 8px;
+  max-width: 36rem;
+  color: var(--paper);
+}
+
+.footer-links a {
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 120ms linear;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--link-blue);
+}
+
+.footer-inner {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Drawer TOC — mobile */
+.toc-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 16px;
+  z-index: 50;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 20px;
+  background: var(--paper);
+  color: var(--wired-black);
+  border: 2px solid var(--wired-black);
+  border-radius: 0;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background 150ms linear, color 150ms linear;
+}
+
+.toc-toggle:hover,
+.toc-toggle:focus-visible {
+  background: var(--wired-black);
+  color: var(--paper);
+}
+
+.toc-toggle:focus-visible {
+  outline: 2px solid var(--link-blue);
+  outline-offset: 3px;
+}
+
+.toc-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--paper);
+  padding: env(safe-area-inset-top) 16px 24px;
+  overflow: auto;
+  border: none;
+}
+
+.toc-drawer[hidden],
+.toc-toggle[hidden] {
+  display: none !important;
+}
+
+.toc-drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 2px solid var(--wired-black);
+  margin-bottom: 16px;
+}
+
+.toc-close {
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--wired-black);
+  border-radius: 0;
+  background: var(--paper);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.toc-close:focus-visible {
+  outline: 2px solid var(--link-blue);
+  outline-offset: 2px;
+}
+
+#toc-mobile .toc-list {
+  gap: 12px;
+}
+
+@media (min-width: 900px) {
+  .toc-toggle {
+    display: none !important;
+  }
+}
+
+@media (max-width: 899px) {
+  .article-toc {
+    display: none !important;
+  }
+
+  .toc-toggle:not([hidden]) {
+    display: block;
+  }
+}
+
+/* Links inside article optional — prose has few external links */
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .utility-nav a,
+  .toc-list a,
+  .toc-toggle,
+  .footer-links a {
+    transition: none;
+  }
+}

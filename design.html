@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DESING.md에서 추출한 WIRED 스타일 디자인 토큰 — 이 자기소개 사이트에 적용한 규칙 요약입니다.">
+  <title>디자인 노트 · 정 에디터</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;700&family=Playfair+Display&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+  <style>
+    .design-page h1.design-hero {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 5vw, 2.75rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.4px;
+      margin: 0 0 1rem;
+    }
+    .design-lead {
+      font-family: var(--font-body);
+      font-size: 1.125rem;
+      line-height: 1.47;
+      max-width: 38rem;
+      margin: 0 0 2rem;
+    }
+    .design-page h2 {
+      font-family: var(--font-ui);
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin: 2.5rem 0 12px;
+      letter-spacing: -0.02em;
+      border-bottom: 1px solid var(--wired-black);
+      padding-bottom: 8px;
+    }
+    .design-page h3 {
+      font-family: var(--font-ui);
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 1.25rem 0 8px;
+    }
+    .design-page p,
+    .design-page li {
+      font-family: var(--font-body);
+      max-width: 40rem;
+    }
+    .design-page ul {
+      padding-left: 1.25rem;
+    }
+    .token-table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 24px;
+      border: 1px solid var(--wired-black);
+    }
+    .token-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-ui);
+      font-size: 14px;
+    }
+    .token-table th,
+    .token-table td {
+      border: 1px solid var(--hairline);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .token-table th {
+      background: var(--wired-black);
+      color: var(--paper);
+      font-weight: 700;
+    }
+    .token-table code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .dos-donts {
+      display: grid;
+      gap: 24px;
+      margin: 16px 0 3rem;
+    }
+    @media (min-width: 720px) {
+      .dos-donts {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .panel {
+      border: 2px solid var(--wired-black);
+      padding: 16px;
+      background: var(--paper);
+    }
+    .panel h3 {
+      margin-top: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+    }
+    .panel ul {
+      margin: 0;
+    }
+    .mono-note {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--caption-gray);
+      margin: 0 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="utility" role="banner">
+    <div class="utility-inner">
+      <p class="utility-kicker">DESIGN SYSTEM</p>
+      <nav class="utility-nav" aria-label="유틸리티">
+        <a href="index.html">소개</a>
+        <span class="utility-divider" aria-hidden="true"></span>
+        <a href="design.html" aria-current="page">디자인 노트</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container main design-page">
+    <p class="mono-note">SOURCE: DESING.md (WIRED-INSPIRED)</p>
+    <h1 class="design-hero">페이지를 만든 방식</h1>
+    <p class="deck design-lead">
+      이 페이지는 원본 문서 <strong>DESING.md</strong>에 정리된 톤과 토큰을 요약합니다.
+      실제 매거진 폰트(WiredDisplay 등) 대신 웹 폰트 대체 조합을 쓰고, 선과 여백으로 질서를 유지합니다.
+      GitHub Pages는 빌드 없이 정적 파일만 제공하므로, HTML·CSS·JS와 동일하게 배포됩니다.
+    </p>
+
+    <h2>색상 (크롬에는 그레이스케일 + 링크 블루만)</h2>
+    <div class="token-table-wrap">
+      <table class="token-table">
+        <thead>
+          <tr>
+            <th>역할</th>
+            <th>토큰</th>
+            <th>용도</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>WIRED Black</td>
+            <td><code>#000000</code></td>
+            <td>리본, 강한 구분선, 유틸리티 바 배경</td>
+          </tr>
+          <tr>
+            <td>Page Ink</td>
+            <td><code>#1a1a1a</code></td>
+            <td>제목·본문, 푸터 배경</td>
+          </tr>
+          <tr>
+            <td>Paper White</td>
+            <td><code>#ffffff</code></td>
+            <td>기본 캔버스</td>
+          </tr>
+          <tr>
+            <td>Caption Gray</td>
+            <td><code>#757575</code></td>
+            <td>부차 메타</td>
+          </tr>
+          <tr>
+            <td>Hairline</td>
+            <td><code>#e2e8f0</code></td>
+            <td>조용한 <code>&lt;hr&gt;</code></td>
+          </tr>
+          <tr>
+            <td>Link Blue</td>
+            <td><code>#057dbc</code></td>
+            <td>링크 호버 등 유일한 컬러 액센트 (배경 금지)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>타이포그래피 (역할 분리)</h2>
+    <p>WiredDisplay 대체로 <strong>Playfair Display</strong>, BreveText 대체로 <strong>Source Serif 4</strong>, UI에 <strong>DM Sans</strong>, 레이블·키커 mono에 <strong>IBM Plex Mono</strong>를 사용합니다. 디스플레이 세리프는 자간을 약하게, 본문은 넉넉한 행간을 유지합니다.</p>
+
+    <h2>평면 처리 (Elevation)</h2>
+    <p>그림자·그라데이션·글래스 모피즘 없음. 깊이는 1px 헤어라인, 2px 검은 테두리, 검은 리본 바로만 표현합니다.</p>
+
+    <h2>원칙 요약</h2>
+    <div class="dos-donts">
+      <div class="panel">
+        <h3>Do</h3>
+        <ul>
+          <li>카드형 그림자·둥근 모서리(아이콘·진행 pill 제외 시) 회피</li>
+          <li>링크 블루는 호버 등 인터랙션 신호 전용</li>
+          <li>mono 라벨은 대문자 + 자간 확대</li>
+          <li>헤어라인으로 모듈 사이 접합</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Don’t</h3>
+        <ul>
+          <li><code>box-shadow</code> 장식 목적 사용 금지</li>
+          <li>브랜드 외 과한 색(성공·경고 채색 등)</li>
+          <li>카드 패턴으로 콘텐츠 띄우기</li>
+          <li>역할 바꿔 타입 섞기 (예: 본문에 UI 산세리프 채우기)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>GitHub Pages 관련</h2>
+    <p>이 레포에는 서버 코드가 없습니다. <code>index.html</code>, 자산 CSS/JS, <code>introduce.md</code> 모두 사용자·프로젝트 페이지에서 상대 경로로 제공됩니다. Private 패키지·환경변수·빌드 파이프라인이 필요 없습니다.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-kicker">RETURN</p>
+      <p class="footer-links">
+        <a href="index.html">자기소개 본문으로</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

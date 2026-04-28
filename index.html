@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="정 에디터 — 제품과 내러티브 편집자의 자기소개. Editorial static site for GitHub Pages.">
+  <title>정 에디터 · EDITOR AT LARGE</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;700&family=Playfair+Display&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="utility" role="banner">
+    <div class="utility-inner">
+      <p class="utility-kicker">INTRODUCTION</p>
+      <nav class="utility-nav" aria-label="유틸리티">
+        <a href="index.html">소개</a>
+        <span class="utility-divider" aria-hidden="true"></span>
+        <a href="design.html">디자인 노트</a>
+      </nav>
+    </div>
+  </header>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="kicker">PROFILE / EDITORIAL</p>
+      <h1 class="hero-title">정 에디터</h1>
+      <p class="deck" id="hero-deck" hidden>페이지를 불러오는 중…</p>
+      <nav class="article-toc" id="toc" aria-label="이 페이지 목차" hidden>
+        <!-- filled by JS -->
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container main">
+    <div id="load-error" class="load-error" role="alert" hidden></div>
+    <article class="article" id="article" aria-live="polite">
+      <!-- filled by JS from introduce.md -->
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-kicker">COLOPHON</p>
+      <p class="footer-text">정적 HTML · CSS · JavaScript만 사용합니다. GitHub Pages에 그대로 올릴 수 있습니다.</p>
+      <p class="footer-links">
+        <a href="design.html">DESING.md 기반 디자인 토큰</a>
+      </p>
+    </div>
+  </footer>
+
+  <button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-drawer" hidden>
+    목차
+  </button>
+  <aside class="toc-drawer" id="toc-drawer" aria-label="목차 패널" hidden>
+    <div class="toc-drawer-head">
+      <span class="mono-label">SECTIONS</span>
+      <button type="button" class="toc-close" id="toc-close" aria-label="목차 닫기">✕</button>
+    </div>
+    <nav id="toc-mobile" aria-label="목차"></nav>
+  </aside>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
